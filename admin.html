@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>لوحة المدير | تبقى ميل</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header><div class="w"><b class="logo">تَبْقَى مَيْلُ</b><span>لوحة المدير</span><button id="out" class="lnk" hidden>خروج</button></div></header>
+<main class="w">
+<section id="login" class="card">
+  <h1>دخول المدير</h1>
+  <p class="fine">الصق رمز الدخول الخاص بالمدير. يُطلب مرة واحدة على هذا الجهاز.</p>
+  <label>رمز الدخول<input id="tok" type="password" autocomplete="off" dir="ltr"></label>
+  <label class="chk"><input id="rem" type="checkbox"> تذكّرني على هذا الجهاز فقط</label>
+  <button id="go" class="btn">دخول</button><p id="lerr" class="err" role="alert"></p>
+</section>
+<div id="app" hidden>
+  <section class="card">
+    <div class="row between"><h2>القائمة</h2><button id="add" class="btn line">+ إضافة صنف</button></div>
+    <p class="fine">أضف مشروباً أو كريب أو أي صنف موجود بالمقهى، مع صورة. التعديل يظهر على الموقع خلال دقيقة أو دقيقتين.</p>
+    <form id="f" hidden onsubmit="return false">
+      <h3 id="fTitle">صنف جديد</h3>
+      <div class="fg">
+        <label>الاسم بالعربي<input id="fa" maxlength="50"></label>
+        <label>الاسم بالإنكليزي (اختياري)<input id="fe" maxlength="50" dir="ltr"></label>
+        <label>القسم<select id="fc"></select></label>
+        <label id="newCatL" hidden>اسم القسم الجديد<input id="fnc" maxlength="40"></label>
+        <label>السعر (ل.س جديدة)<input id="fp" type="number" inputmode="numeric" min="0" step="5"></label>
+        <label>صورة (اختياري)<input id="fi" type="file" accept="image/*"></label>
+      </div>
+      <label>وصف قصير (اختياري)<input id="fd" maxlength="90"></label>
+      <label class="chk"><input id="fv" type="checkbox" checked> متوفر</label>
+      <div class="row"><button id="fs" class="btn">حفظ</button><button id="fx" class="btn line" type="button">إلغاء</button></div>
+      <p id="fMsg" class="msg" role="status"></p>
+    </form>
+    <div class="row"><label>بحث<input id="s" placeholder="ابحث بالقائمة"></label></div>
+    <div id="list"></div>
+  </section>
+</div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>
