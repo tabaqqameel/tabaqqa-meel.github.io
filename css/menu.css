@@ -1,0 +1,67 @@
+:root{--bg:#14100d;--bg2:#1b1612;--cream:#f1e7d3;--mute:#a89a85;--cu:#c28f5c;--cu-hi:#e0b685;--line:#3a2f26;
+--serif:"Amiri","Noto Naskh Arabic",serif;--sans:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;--lat:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.8;-webkit-text-size-adjust:100%;
+background-image:radial-gradient(1000px 500px at 50% -120px,#2a2018 0,transparent 70%)}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-left))}
+.en{font-family:var(--lat);font-style:italic;font-weight:500;color:var(--mute);letter-spacing:.04em;direction:ltr;unicode-bidi:isolate}
+a{color:inherit;text-decoration:none}
+
+.hero{text-align:center;padding:64px 0 34px}
+.cup{width:54px;height:54px;color:var(--cu);margin-bottom:6px}
+.hero .en{font-size:1.15rem;letter-spacing:.28em;text-transform:uppercase;font-style:normal;color:var(--cu)}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(3.2rem,12vw,5.6rem);line-height:1.25;color:var(--cream);margin-top:4px}
+.tag{color:var(--mute);font-weight:300;font-size:1.05rem;margin-top:2px}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:28px auto 0;max-width:340px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--cu))}
+.rule i:last-child{background:linear-gradient(270deg,transparent,var(--cu))}
+.rule b{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--cu)}
+
+.tabs{position:sticky;top:0;z-index:10;background:rgba(20,16,13,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;padding:6px 16px;border-radius:999px;font-size:.92rem;color:var(--mute);border:1px solid transparent;transition:.2s}
+.scroll a.on{color:var(--bg);background:var(--cu);}
+.scroll a:hover{color:var(--cu-hi)}
+
+main{padding-block:34px 20px}
+.load{text-align:center;color:var(--mute);padding:40px 0}
+.cat{padding-block:30px 8px}
+.chead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.chead h2{font-family:var(--serif);font-size:2.1rem;font-weight:700;color:var(--cu-hi);line-height:1.3}
+.chead .en{font-size:1.15rem}
+.items{list-style:none;padding:0}
+.items li{display:flex;align-items:baseline;gap:12px;padding:14px 0}
+.n{min-width:0}
+.l{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.l b{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--cream)}
+.l .en{font-size:1rem}
+.d{font-size:.88rem;color:var(--mute);font-weight:300;margin-top:0;line-height:1.6}
+.dots{flex:1;min-width:16px;border-bottom:1px dotted #5a4a3b;transform:translateY(-5px)}
+.p{display:flex;align-items:baseline;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p b{font-family:var(--lat);font-size:1.5rem;font-weight:600;color:var(--cu-hi);letter-spacing:.02em}
+.p small{font-size:.74rem;color:var(--mute)}
+
+.visit{text-align:center;padding:30px 0 50px}
+.visit h2{font-family:var(--serif);font-size:2.4rem;color:var(--cream);margin-top:22px}
+.addr{color:var(--mute);margin-top:2px}
+.hours{color:var(--cream);margin-top:4px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:11px 26px;border-radius:2px;background:var(--cu);color:#1a120a;font-weight:500;transition:.2s}
+.btn:hover{background:var(--cu-hi)}
+.btn.line{background:none;border:1px solid var(--cu);color:var(--cu-hi)}
+.btn.line:hover{background:rgba(194,143,92,.12)}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding-block:16px;font-size:.84rem;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer .en{font-size:.95rem}
+
+@media(max-width:520px){
+ .hero{padding-top:44px}
+ .chead h2{font-size:1.75rem}
+ .l b{font-size:1.25rem}.p b{font-size:1.3rem}
+ .items li{padding:12px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.tabs,.visit .links{display:none}body{background:#fff;color:#000}.l b,.chead h2,.p b{color:#000}}
